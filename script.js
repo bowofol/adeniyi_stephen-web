@@ -102,7 +102,7 @@
   const progress = document.querySelector("[data-progress]");
   const processWrap = document.querySelector("[data-process]");
   const processSteps = processWrap ? [...processWrap.querySelectorAll(".process-steps li")] : [];
-  const parallaxEls = [...document.querySelectorAll("[data-parallax]")];
+  const tiltEls = [...document.querySelectorAll("[data-tilt]")];
   let ticking = false;
 
   function onScroll() {
@@ -126,11 +126,11 @@
     // Subtle parallax on project screenshots
     if (!reducedMotion()) {
       const vh = window.innerHeight;
-      parallaxEls.forEach((el) => {
+      tiltEls.forEach((el) => {
         const r = el.getBoundingClientRect();
         if (r.bottom < 0 || r.top > vh) return;
         const offset = (r.top + r.height / 2 - vh / 2) / vh; // -1 … 1
-        el.style.transform = `translate3d(0, ${(offset * -18).toFixed(1)}px, 0)`;
+        el.style.setProperty("--shift", `${(offset * -18).toFixed(1)}px`);
       });
     }
 
@@ -147,6 +147,23 @@
   window.addEventListener("scroll", requestScroll, { passive: true });
   window.addEventListener("resize", requestScroll, { passive: true });
   onScroll();
+
+  /* ---------- 3D tilt: screens turn towards the pointer ---------- */
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    tiltEls.forEach((el) => {
+      const area = el.parentElement;
+      area.addEventListener("pointermove", (e) => {
+        if (reducedMotion()) return;
+        const r = area.getBoundingClientRect();
+        el.style.setProperty("--ry", `${(((e.clientX - r.left) / r.width - 0.5) * 12).toFixed(2)}deg`);
+        el.style.setProperty("--rx", `${(((e.clientY - r.top) / r.height - 0.5) * -9).toFixed(2)}deg`);
+      });
+      area.addEventListener("pointerleave", () => {
+        el.style.removeProperty("--ry");
+        el.style.removeProperty("--rx");
+      });
+    });
+  }
 
   /* ---------- Reveal on scroll ---------- */
   const revealItems = document.querySelectorAll(".reveal");

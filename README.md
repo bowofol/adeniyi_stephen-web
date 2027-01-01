@@ -1,6 +1,6 @@
 # Adeniyi Stephen Bowofoluwa — Portfolio
 
-A luxury, editorial portfolio built with plain HTML, CSS and JavaScript. There is no build step and there are no runtime dependencies.
+A 3D portfolio built with plain HTML, CSS and JavaScript. There is no build step and there are no runtime dependencies.
 
 ## Files
 
@@ -8,14 +8,14 @@ A luxury, editorial portfolio built with plain HTML, CSS and JavaScript. There i
 - `resume.html`: a concise resume (print-friendly)
 - `styles.css`: all styles, including the resume page
 - `script.js`: navigation, reveals, active section, process timeline, copy-email
-- `orb.js`: the hero's glass orb, a single WebGL fragment shader with a CSS fallback
+- `scene.js`: the 3D objects in the hero and contact sections, drawn with plain WebGL. Colours are at the top of the file
 - `assets/work/`: real screenshots of the live projects (WebP)
 - `assets/adeniyi-stephen.jpg`: optimised portrait
 - `favicon.svg`
 
 ## Palette
 
-Champagne Gold `#D6B56D` · Soft Ivory `#F0F0E8` · Deep Graphite `#171717` · Secondary Dark `#222222` · Muted `#A1A1AA`
+Coral `#FF7A59` · Cobalt `#2B40F2` · Navy `#0A1033` · Raised Navy `#141C4D` · Paper `#F1F3FF` · Muted `#AAB4E0`
 
 ## Local preview
 

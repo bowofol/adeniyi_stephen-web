@@ -9,7 +9,7 @@
       content="Adeniyi Stephen Bowofoluwa is a creative developer and web designer who plans, designs and builds responsive websites and digital experiences that help businesses stand out."
     />
     <meta name="author" content="Adeniyi Stephen Bowofoluwa" />
-    <meta name="theme-color" content="#171717" />
+    <meta name="theme-color" content="#0a1033" />
     <meta name="color-scheme" content="dark" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Adeniyi Stephen — Creative Developer &amp; Web Designer" />
@@ -95,7 +95,7 @@
               feel considered, communicate clearly, and work beautifully on every screen.
             </p>
             <div class="hero-actions reveal" style="--d: 0.62s">
-              <a class="btn btn-gold" href="#work">
+              <a class="btn btn-primary" href="#work">
                 Explore My Work <span class="btn-arrow" aria-hidden="true">↓</span>
               </a>
               <a class="btn btn-ghost" href="#contact">
@@ -104,17 +104,9 @@
             </div>
           </div>
 
-          <div class="hero-orb" aria-hidden="true">
-            <div class="orb" data-orb>
-              <div class="orb-aura"></div>
-              <div class="orb-float">
-                <div class="orb-ring orb-ring--back"><span></span></div>
-                <div class="orb-fallback"></div>
-                <canvas class="orb-canvas" data-orb-canvas></canvas>
-                <div class="orb-ring-clip"><div class="orb-ring orb-ring--front"><span></span><b></b></div></div>
-              </div>
-              <div class="orb-shadow"></div>
-            </div>
+          <div class="hero-scene" aria-hidden="true">
+            <div class="scene-fallback"></div>
+            <canvas data-scene="hero"></canvas>
           </div>
         </div>
 
@@ -139,11 +131,12 @@
             <h2 id="work-title" class="reveal">Ideas, shaped into <em>experiences.</em></h2>
             <div class="section-aside reveal" style="--d: 0.12s">
               <p>
-                A selection of live websites and work in progress. Each one is labelled honestly, so
+                A selection of live websites, apps and work in progress. Each one is labelled honestly, so
                 you know exactly what you are looking at.
               </p>
               <ul class="status-legend" aria-label="Project status key">
                 <li><span class="status status--live">Live</span></li>
+                <li><span class="status status--prototype">Private build</span></li>
                 <li><span class="status status--concept">Concept</span></li>
               </ul>
             </div>
@@ -153,7 +146,8 @@
             <!-- Project 01 — RCCG Vision House -->
             <article class="project project--feature" aria-labelledby="p1-title">
               <figure class="project-media reveal">
-                <div class="frame" data-parallax>
+                <div class="slab">
+                <div class="frame tilt" data-tilt>
                   <div class="frame-bar" aria-hidden="true">
                     <span class="frame-dot"></span>rccgvisionhouse.ng
                   </div>
@@ -165,6 +159,7 @@
                     decoding="async"
                     alt="Screenshot of the RCCG Vision House Area homepage: the headline ‘Home of Pace Setters’ over a photo of the congregation, with Plan Your Visit and Service Times buttons."
                   />
+                </div>
                 </div>
                 <div class="frame frame--phone">
                   <img
@@ -209,23 +204,25 @@
               </div>
             </article>
 
-            <!-- Project 02 — Valentine Surprise -->
+            <!-- Project 02 — Closely -->
             <article class="project project--flip" aria-labelledby="p2-title">
               <figure class="project-media reveal">
-                <div class="frame" data-parallax>
+                <div class="slab">
+                <div class="frame tilt" data-tilt>
                   <div class="frame-bar" aria-hidden="true">
-                    <span class="frame-dot"></span>valentines-9ko6.vercel.app
+                    <span class="frame-dot"></span>closely-web.vercel.app
                   </div>
                   <img
-                    src="assets/work/valentine-desktop.webp"
+                    src="assets/work/closely-desktop.webp"
                     width="1400"
                     height="875"
                     loading="lazy"
                     decoding="async"
-                    alt="Screenshot of the Valentine Surprise website: a card on a soft pink gradient asking ‘Will you be my Valentine?’ with Yes and No buttons."
+                    alt="Screenshot of the Closely home screen in soft pink and lilac: a ‘days of us’ counter, a trip countdown, two mood cards and buttons to send a hug, kiss, heart or message."
                   />
                 </div>
-                <figcaption>Screenshot of the live demo</figcaption>
+                </div>
+                <figcaption>Demo build with sample data</figcaption>
               </figure>
 
               <div class="project-body reveal" style="--d: 0.1s">
@@ -234,74 +231,71 @@
                   <span class="status status--live">Live</span>
                   <span class="status-note">Personal project</span>
                 </div>
-                <h3 id="p2-title">Valentine Surprise</h3>
+                <h3 id="p2-title">Closely</h3>
                 <p class="project-desc">
-                  A personal, interactive web experience built around a single question, with playful
-                  motion and an emotional visual tone designed to make a simple moment memorable.
+                  A private, installable web app for exactly two people. Closely helps couples who are
+                  apart share how they feel, send small gestures and keep their memories in one calm
+                  place.
                 </p>
                 <dl class="project-facts">
-                  <div><dt>Type</dt><dd>Interactive micro-site</dd></div>
-                  <div><dt>Includes</dt><dd>Interactive buttons, a typing effect, a countdown &amp; animated details</dd></div>
-                  <div><dt>Built with</dt><dd>HTML, CSS, JavaScript</dd></div>
+                  <div><dt>Type</dt><dd>Progressive web app</dd></div>
+                  <div><dt>Includes</dt><dd>Moods, love notes, daily questions, a relationship counter, memories &amp; invite-only pairing</dd></div>
+                  <div><dt>Built with</dt><dd>JavaScript, Vite, Firebase (Authentication, Firestore)</dd></div>
                 </dl>
                 <div class="project-links">
-                  <a class="link-arrow" href="https://valentines-9ko6.vercel.app/" target="_blank" rel="noopener noreferrer">
-                    View live demo <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span>
-                  </a>
-                  <a class="link-arrow link-arrow--muted" href="https://github.com/bowofol/valentine" target="_blank" rel="noopener noreferrer">
-                    GitHub <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span>
+                  <a class="link-arrow" href="https://closely-web.vercel.app" target="_blank" rel="noopener noreferrer">
+                    Visit live app <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span>
                   </a>
                 </div>
               </div>
             </article>
 
-            <!-- Project 03 — Newpage Materials Managers -->
+            <!-- Project 03 — Gideon -->
             <article class="project" aria-labelledby="p3-title">
               <figure class="project-media reveal">
-                <div class="frame" data-parallax>
+                <div class="slab">
+                <div class="frame tilt" data-tilt>
                   <div class="frame-bar" aria-hidden="true">
-                    <span class="frame-dot"></span>newpagematerials.com.ng
+                    <span class="frame-dot"></span>Gideon for Windows
                   </div>
                   <img
-                    src="assets/work/newpage-desktop.webp"
+                    src="assets/work/gideon-desktop.webp"
                     width="1400"
                     height="875"
                     loading="lazy"
                     decoding="async"
-                    alt="Screenshot of the Newpage Material Managers homepage: the headline ‘Good things. New possibilities.’ over an interior photo, with Marketplace, How it works and Sell an Item in the navigation."
+                    alt="Screenshot of the Gideon assistant: a glowing green orb surrounded by drifting particles, with a floating panel listing the day’s schedule and a text box below."
                   />
                 </div>
-                <figcaption>Screenshot of the live site</figcaption>
+                </div>
+                <figcaption>App interface with sample data</figcaption>
               </figure>
 
               <div class="project-body reveal" style="--d: 0.1s">
                 <div class="project-top">
                   <span class="project-num">03</span>
-                  <span class="status status--live">Live</span>
+                  <span class="status status--prototype">Private build</span>
+                  <span class="status-note">Personal project</span>
                 </div>
-                <h3 id="p3-title">Newpage Materials Managers</h3>
+                <h3 id="p3-title">Gideon</h3>
                 <p class="project-desc">
-                  A managed marketplace for reusable items. Newpage allows people to submit pre-owned
-                  items such as furniture, doors, and tiles for consideration, while the platform
-                  acquires selected items and makes them available for resale.
+                  A personal AI voice assistant for Windows. Say “Hey Gideon” and she plans the day,
+                  sets reminders, opens apps and answers questions, all through a living 3D orb that
+                  reacts as she listens and speaks.
                 </p>
                 <dl class="project-facts">
-                  <div><dt>Type</dt><dd>Marketplace web app</dd></div>
-                  <div><dt>Includes</dt><dd>Searchable marketplace, item pages with enquiries, seller sign-in &amp; item submissions</dd></div>
-                  <div><dt>Built with</dt><dd>HTML, CSS, JavaScript, Firebase (Authentication, Firestore, App Check), Cloudinary</dd></div>
+                  <div><dt>Type</dt><dd>AI desktop app</dd></div>
+                  <div><dt>Includes</dt><dd>On-device wake word, live voice, day planner, memory, screen understanding &amp; a developer mode</dd></div>
+                  <div><dt>Built with</dt><dd>JavaScript, Electron, Three.js, Google Gemini, ONNX Runtime</dd></div>
                 </dl>
-                <div class="project-links">
-                  <a class="link-arrow" href="https://newpagematerials.com.ng" target="_blank" rel="noopener noreferrer">
-                    Visit live site <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span>
-                  </a>
-                </div>
+                <p class="project-note">Runs on my own PC. There is no public download.</p>
               </div>
             </article>
 
             <!-- Project 04 — Fashion Storefront (concept) -->
             <article class="project project--flip" aria-labelledby="p4-title">
               <div class="project-media reveal">
-                <div class="concept-plate" role="img" aria-label="Typographic placeholder. No visuals for this concept have been published yet.">
+                <div class="concept-plate tilt" data-tilt role="img" aria-label="Typographic placeholder. No visuals for this concept have been published yet.">
                   <span class="concept-label">Concept · in development</span>
                   <p class="concept-word">Fashion<br /><em>Storefront</em></p>
                   <span class="concept-foot">Visuals will be shared when the first build is ready</span>
@@ -334,7 +328,7 @@
       <section class="section about" id="about" aria-labelledby="about-title">
         <div class="shell about-grid">
           <figure class="about-portrait reveal">
-            <div class="portrait-frame">
+            <div class="portrait-frame tilt" data-tilt>
               <img
                 src="assets/adeniyi-stephen.jpg"
                 width="640"
@@ -484,7 +478,7 @@
 
       <!-- ============ Contact ============ -->
       <section class="section contact" id="contact" aria-labelledby="contact-title">
-        <div class="contact-glow" aria-hidden="true"></div>
+        <div class="contact-scene" aria-hidden="true"><canvas data-scene="contact"></canvas></div>
         <div class="shell contact-inner">
           <p class="section-index reveal"><span>05</span> Contact</p>
           <h2 id="contact-title" class="contact-title reveal">
@@ -504,7 +498,7 @@
           </div>
 
           <div class="contact-actions reveal" style="--d: 0.22s">
-            <a class="btn btn-gold" href="mailto:tentaccion99@gmail.com?subject=Project%20enquiry">
+            <a class="btn btn-primary" href="mailto:tentaccion99@gmail.com?subject=Project%20enquiry">
               Start a project <span class="btn-arrow" aria-hidden="true">↗</span>
             </a>
             <ul class="contact-links">
@@ -540,6 +534,6 @@
     </footer>
 
     <script src="script.js" defer></script>
-    <script src="orb.js" defer></script>
+    <script src="scene.js" defer></script>
   </body>
 </html>
