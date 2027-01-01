@@ -15,7 +15,7 @@ A 3D portfolio built with plain HTML, CSS and JavaScript. There is no build step
 
 ## Palette
 
-Coral `#FF7A59` · Cobalt `#2B40F2` · Navy `#0A1033` · Raised Navy `#141C4D` · Paper `#F1F3FF` · Muted `#AAB4E0`
+Gold `#D6B56D` · Deep Gold `#A9813A` · Black `#0A0A0A` · Raised Black `#171717` · Ivory `#F0F0E8` · Muted `#A8A8AD`
 
 ## Local preview
 

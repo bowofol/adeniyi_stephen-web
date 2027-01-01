@@ -13,10 +13,10 @@
   "use strict";
 
   const COLORS = {
-    coral: [1.0, 0.36, 0.22],
-    cobalt: [0.13, 0.22, 0.98],
-    sky: [0.45, 0.76, 1.0],
-    paper: [0.94, 0.95, 1.0],
+    gold: [0.86, 0.62, 0.25],
+    black: [0.035, 0.034, 0.032],
+    bronze: [0.45, 0.28, 0.1],
+    ivory: [0.93, 0.92, 0.87],
   };
 
   const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -154,13 +154,13 @@
     varying vec3 vNormal;
     varying float vT;
 
-    // A small studio: navy room, white softbox, sky and coral side lights
+    // A small studio: dark room, white softbox, ivory and gold side lights
     vec3 studio(vec3 d) {
-      vec3 col = mix(vec3(0.02, 0.03, 0.14), vec3(0.16, 0.22, 0.62), smoothstep(-0.8, 1.0, d.y));
+      vec3 col = mix(vec3(0.02), vec3(0.24, 0.21, 0.16), smoothstep(-0.8, 1.0, d.y));
       float key = dot(d, normalize(vec3(-0.5, 0.75, 0.55)));
       col += vec3(1.0) * (1.5 * smoothstep(0.84, 0.93, key) + 0.18 * smoothstep(0.2, 1.0, key));
-      col += vec3(0.45, 0.76, 1.0) * 0.9 * smoothstep(0.24, 0.04, abs(d.x + 0.85)) * smoothstep(-0.6, 0.3, d.y);
-      col += vec3(1.0, 0.45, 0.28) * 0.9 * smoothstep(0.7, 0.96, dot(d, normalize(vec3(0.9, -0.25, 0.35))));
+      col += vec3(0.95, 0.92, 0.84) * 0.8 * smoothstep(0.24, 0.04, abs(d.x + 0.85)) * smoothstep(-0.6, 0.3, d.y);
+      col += vec3(1.0, 0.76, 0.38) * 1.1 * smoothstep(0.7, 0.96, dot(d, normalize(vec3(0.9, -0.25, 0.35))));
       return col;
     }
 
@@ -173,14 +173,14 @@
       float key = max(dot(n, normalize(vec3(-0.5, 0.75, 0.55))), 0.0);
       float fill = 0.5 + 0.5 * n.y;
       vec3 col = base * (0.24 + 0.85 * key + 0.28 * fill);
-      col += base * vec3(0.45, 0.6, 1.0) * pow(1.0 - facing, 3.0) * 0.8;
+      col += base * vec3(1.0, 0.86, 0.6) * pow(1.0 - facing, 3.0) * 0.8;
 
       float fresnel = 0.07 + 0.75 * pow(1.0 - facing, 4.0);
       col = mix(col, studio(reflect(-v, n)), fresnel);
-      col += studio(reflect(-v, n)) * 0.14;
+      col += studio(reflect(-v, n)) * mix(vec3(0.16), base, 0.5) * 0.6;
 
-      // Parts further away sink slightly into the navy background
-      col = mix(col, vec3(0.05, 0.08, 0.28), smoothstep(5.2, 8.5, length(uEye - vPos)) * 0.55);
+      // Parts further away sink slightly into the black background
+      col = mix(col, vec3(0.03, 0.028, 0.024), smoothstep(5.2, 8.5, length(uEye - vPos)) * 0.55);
       gl_FragColor = vec4(min(col, 1.0), 1.0);
     }
   `;
@@ -190,32 +190,32 @@
     hero: {
       shapes: ["knot", "ball", "ring"],
       parts(t) {
-        const { coral, cobalt, sky, paper } = COLORS;
+        const { gold, black, bronze, ivory } = COLORS;
         const orbit = (speed, phase, radius, tilt) => {
           const a = t * speed + phase;
           return [Math.cos(a) * radius, Math.sin(a) * radius * tilt + Math.sin(t * 0.6 + phase) * 0.08, Math.sin(a) * radius * 0.85];
         };
         return [
-          { shape: "knot", m: model([0, 0, 0], [0.35 + Math.sin(t * 0.25) * 0.12, t * 0.22, 0.25], 0.98), a: cobalt, b: coral, flow: t * 0.02 },
-          { shape: "ring", m: model([0, 0, 0], [1.28, 0.28, t * 0.05], 1.95), a: paper, b: sky },
-          { shape: "ball", m: model(orbit(0.34, 0.4, 1.95, 0.3), [0, 0, 0], 0.17), a: coral, b: coral },
-          { shape: "ball", m: model(orbit(0.34, 2.7, 1.95, 0.3), [0, 0, 0], 0.1), a: paper, b: paper },
-          { shape: "ball", m: model([-1.5, 1.22 + Math.sin(t * 0.7) * 0.07, -0.5], [0, 0, 0], 0.24), a: sky, b: cobalt },
-          { shape: "ball", m: model([1.45, -1.35 + Math.sin(t * 0.6 + 2) * 0.07, 0.1], [0, 0, 0], 0.13), a: paper, b: sky },
+          { shape: "knot", m: model([0, 0, 0], [0.35 + Math.sin(t * 0.25) * 0.12, t * 0.22, 0.25], 0.98), a: black, b: gold, flow: t * 0.02 },
+          { shape: "ring", m: model([0, 0, 0], [1.28, 0.28, t * 0.05], 1.95), a: gold, b: ivory },
+          { shape: "ball", m: model(orbit(0.34, 0.4, 1.95, 0.3), [0, 0, 0], 0.17), a: gold, b: gold },
+          { shape: "ball", m: model(orbit(0.34, 2.7, 1.95, 0.3), [0, 0, 0], 0.1), a: ivory, b: ivory },
+          { shape: "ball", m: model([-1.5, 1.22 + Math.sin(t * 0.7) * 0.07, -0.5], [0, 0, 0], 0.24), a: bronze, b: gold },
+          { shape: "ball", m: model([1.45, -1.35 + Math.sin(t * 0.6 + 2) * 0.07, 0.1], [0, 0, 0], 0.13), a: ivory, b: gold },
         ];
       },
     },
     contact: {
       shapes: ["link", "ball"],
       parts(t) {
-        const { coral, sky, paper } = COLORS;
+        const { gold, black, ivory } = COLORS;
         const sway = Math.sin(t * 0.5) * 0.12;
         return [
-          { shape: "link", m: model([-0.92, 0.62, 0], [0.5 + sway, 0.3, 0.2], 0.8), a: coral, b: coral },
-          { shape: "link", m: model([0, 0, 0], [0.4, 1.35 + sway, 0.5], 0.8), a: paper, b: paper },
-          { shape: "link", m: model([0.92, -0.62, 0], [0.6 - sway, 0.25, 0.1], 0.8), a: sky, b: sky },
-          { shape: "ball", m: model([1.25, 1.1 + Math.sin(t * 0.8) * 0.08, 0.2], [0, 0, 0], 0.2), a: coral, b: coral },
-          { shape: "ball", m: model([-1.3, -1.0 + Math.sin(t * 0.7 + 1) * 0.08, 0.2], [0, 0, 0], 0.13), a: paper, b: paper },
+          { shape: "link", m: model([-0.92, 0.62, 0], [0.5 + sway, 0.3, 0.2], 0.8), a: gold, b: gold },
+          { shape: "link", m: model([0, 0, 0], [0.4, 1.35 + sway, 0.5], 0.8), a: ivory, b: ivory },
+          { shape: "link", m: model([0.92, -0.62, 0], [0.6 - sway, 0.25, 0.1], 0.8), a: black, b: black },
+          { shape: "ball", m: model([1.25, 1.1 + Math.sin(t * 0.8) * 0.08, 0.2], [0, 0, 0], 0.2), a: gold, b: gold },
+          { shape: "ball", m: model([-1.3, -1.0 + Math.sin(t * 0.7 + 1) * 0.08, 0.2], [0, 0, 0], 0.13), a: ivory, b: ivory },
         ];
       },
     },
